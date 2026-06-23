@@ -1,0 +1,16 @@
+# Node.js dependencies
+node_modules/
+lovepaw-backend/node_modules/
+
+# Local databases and dynamic data files
+data/
+lovepaw-backend/data/*.json
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# IDE or private files
+.gemini/
+.git/
+.vscode/

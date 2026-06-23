@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐾 浪心 LovePaw | 工作人員安全管理後台</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">🐾</span>
+        <div>
+          <h2>浪心 LovePaw</h2>
+          <p>安全管理系統</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="adoptions">
+          <span class="nav-icon">🐾</span>
+          <span>領養申請管理</span>
+        </button>
+        <button class="nav-item" data-tab="volunteers">
+          <span class="nav-icon">🙋</span>
+          <span>志工申請管理</span>
+        </button>
+        <button class="nav-item" data-tab="donations">
+          <span class="nav-icon">💰</span>
+          <span>捐款資料管理</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="status-indicator">
+          <span class="status-dot green"></span>
+          <span>安全連線中 (CORS Enabled)</span>
+        </div>
+        <p class="server-info">連接埠: 3001 | v1.0.0</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="content-header">
+        <div class="header-title">
+          <h1 id="page-title">🐾 領養申請管理</h1>
+          <p id="page-subtitle">審核收容所領養申請名單、核對申請人背景資訊。</p>
+        </div>
+        <div class="header-actions">
+          <button id="export-csv-btn" class="btn btn-secondary">
+            <span>📤</span> 匯出 CSV 報表
+          </button>
+          <button id="refresh-btn" class="btn btn-primary">
+            <span>🔄</span> 重新整理數據
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats Cards Row -->
+      <section class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon pink">🐾</div>
+          <div class="stat-data">
+            <h3 id="stat-pending-adoptions">0</h3>
+            <p>待處理領養申請</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">🙋</div>
+          <div class="stat-data">
+            <h3 id="stat-pending-volunteers">0</h3>
+            <p>未審查志工報名</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">💰</div>
+          <div class="stat-data">
+            <h3 id="stat-total-donations">$0</h3>
+            <p>累積捐款總額 (NTD)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filters -->
+      <section class="filter-card">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="搜尋申請人姓名、電話、信箱或職缺...">
+        </div>
+      </section>
+
+      <!-- Data Table Wrapper -->
+      <section class="table-card">
+        <div class="table-responsive">
+          <table class="data-table" id="data-table">
+            <!-- Rendered dynamically by admin.js -->
+          </table>
+        </div>
+        <div class="table-loading-overlay" id="loading-overlay">
+          <div class="spinner"></div>
+          <p>讀取最新數據中...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
